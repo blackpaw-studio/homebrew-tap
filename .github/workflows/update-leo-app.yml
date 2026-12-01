@@ -1,0 +1,36 @@
+name: Update leo-app cask
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-leo-app
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update cask to the latest leo-v* release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/update-leo-app-cask.sh Casks/leo-app.rb
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- Casks/leo-app.rb; then
+            echo "leo-app cask is current."
+            exit 0
+          fi
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/leo-app.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: update leo-app cask to $version"
+          git push origin HEAD:main
