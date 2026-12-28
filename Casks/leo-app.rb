@@ -1,6 +1,6 @@
 cask "leo-app" do
-  version "0.41.12"
-  sha256 "3bf5caec715d0e32da8d3b1a3a56fffdce00e72724a79794368a808417b3e4cd"
+  version "0.41.14"
+  sha256 "38e008da42d85b31b1a857ff15ad16fba7766e078564aa2b944f7175cab4c0f5"
 
   url "https://github.com/blackpaw-studio/leo-app/releases/download/leo-v#{version}/Leo.dmg"
   name "Leo"
